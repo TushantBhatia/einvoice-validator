@@ -3,7 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E-Invoice Validator</title>
+<title>French E-Invoice Validator: UBL, EN 16931, BR-FR, Flux 10</title>
+<meta name="description" content="Free French e-invoice validator. Check UBL invoices, CDAR and Flux 10 e-reporting XML against EN 16931, BR-FR and EXTENDED-CTC-FR rules in your browser.">
+<link rel="canonical" href="https://tushantbhatia.github.io/einvoice-validator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="E-Invoice Validator">
+<meta property="og:title" content="French E-Invoice Validator: UBL, EN 16931, BR-FR, Flux 10">
+<meta property="og:description" content="Free French e-invoice validator. Check UBL invoices, CDAR and Flux 10 e-reporting XML against EN 16931, BR-FR and EXTENDED-CTC-FR rules in your browser.">
+<meta property="og:url" content="https://tushantbhatia.github.io/einvoice-validator/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "E-Invoice Validator",
+ "alternateName": "French E-Invoice Validator",
+ "url": "https://tushantbhatia.github.io/einvoice-validator/",
+ "description": "Free French e-invoice validator. Check UBL invoices, CDAR and Flux 10 e-reporting XML against EN 16931, BR-FR and EXTENDED-CTC-FR rules in your browser.",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Any (runs in a web browser)",
+ "browserRequirements": "Requires JavaScript and WebAssembly",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "EUR"
+ },
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Tushant Bhatia",
+  "url": "https://github.com/TushantBhatia"
+ },
+ "sameAs": "https://github.com/TushantBhatia/einvoice-validator",
+ "featureList": [
+  "UBL 2.1 Invoice and CreditNote XSD validation",
+  "EN 16931 business rules",
+  "French BR-FR and EXTENDED-CTC-FR rules",
+  "CDAR life-cycle message validation (BR-FR-CDV)",
+  "Flux 10 e-reporting validation",
+  "Files are checked locally and never uploaded"
+ ]
+}
+</script>
 <style>
 /* Design system: ui-ux-pro-max "Minimalism & Swiss Style" + "B2B Service" light palette */
 :root{
@@ -202,6 +244,12 @@ footer p{max-width:110ch}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none !important;animation:none !important}
 }
+.about{margin-top:32px;padding:24px;color:var(--fg-2)}
+.about h2{margin:0 0 8px;font-size:20px;color:var(--fg)}
+.about h3{margin:20px 0 4px;font-size:15px;color:var(--fg)}
+.about p,.about ul{margin:0 0 8px;max-width:80ch}
+.about ul{padding-left:20px}
+.about a{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -278,6 +326,41 @@ footer p{max-width:110ch}
   </section>
   <p class="sr-only" id="summary" aria-live="polite"></p>
   <div id="results"></div>
+
+  <section class="card about" aria-labelledby="about-title">
+    <h2 id="about-title">Free validator for French e-invoices</h2>
+    <p>This free tool checks e-invoicing XML files against the European EN 16931 standard and the French
+       e-invoicing rules published by FNFE-MPE. It runs entirely in your browser: files are read on your computer
+       and never uploaded. No account is needed.</p>
+
+    <h3>Which files can I validate?</h3>
+    <ul>
+      <li><strong>UBL 2.1 invoices and credit notes</strong>: XSD schema, EN 16931 or EXTENDED-CTC-FR business rules, and the French BR-FR rules.</li>
+      <li><strong>CDAR life-cycle status messages</strong>: BR-FR-CDV rules.</li>
+      <li><strong>Flux 10 e-reporting files</strong> (transactions 10.1 and 10.3, payments 10.2 and 10.4): XSD and PPF Annexe 7 v1.8 rules.</li>
+    </ul>
+
+    <h3>How do I validate a UBL invoice?</h3>
+    <p>Drop one or more XML files on the box at the top of this page. Each file gets a passed or failed result,
+       with every finding listed by rule and shown at its place in the XML. French rule messages can be read in English or in the original French.</p>
+
+    <h3>Does it support Factur-X or CII?</h3>
+    <p>No. It checks UBL invoices and credit notes, CDAR messages and Flux 10 reports.</p>
+
+    <h3>Does a passed result mean the platform will accept my invoice?</h3>
+    <p>Not necessarily. Platform-side checks, such as the national directory (annuaire), duplicate detection and sender onboarding, are not covered.</p>
+
+    <h3>Can I use it offline?</h3>
+    <p>Yes. Download <code>index.html</code> from the
+       <a href="https://github.com/TushantBhatia/einvoice-validator">GitHub repository</a> and open it in your browser.</p>
+
+    <div lang="fr">
+      <h3>Validateur de factures électroniques gratuit</h3>
+      <p>Contrôlez vos factures et avoirs UBL, vos messages de cycle de vie CDAR et vos fichiers d’e-reporting Flux 10
+         selon la norme EN 16931 et les règles françaises BR-FR et EXTENDED-CTC-FR. La validation se fait dans votre
+         navigateur : aucun fichier n’est envoyé à un serveur.</p>
+    </div>
+  </section>
 </main>
 
 <dialog class="viewer" id="viewer" aria-labelledby="v-title">
